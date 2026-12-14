@@ -13,6 +13,7 @@ Start with [Infrastructure](infrastructure.md) for what is running and on what.
 - [Caddy](services/caddy.md)
 - [Tailscale](services/tailscale.md)
 - [QDevice](services/qdevice.md)
+- [Backup drive](services/backup-drive.md)
 
 ### CI and tools
 
@@ -22,7 +23,8 @@ Start with [Infrastructure](infrastructure.md) for what is running and on what.
 ### Applications
 
 - [Vaultwarden](services/vaultwarden.md)
-- [Nextcloud](services/nextcloud.md)
+- [Immich](services/immich.md)
+- [Valheim](services/valheim.md)
 - [Gitea](services/gitea.md)
 - [FreshRSS](services/freshrss.md)
 - [Vikunja](services/vikunja.md)
@@ -43,19 +45,24 @@ Start with [Infrastructure](infrastructure.md) for what is running and on what.
 
 - [Ollama](services/ollama.md)
 - [Local models](services/local-models.md)
+- [drift-agent](services/drift-agent.md)
 
 ## Incidents
 
 - [Caddy apt upgrade removed the DNS provider module](incidents/caddy-apt-upgrade-removed-dns-module.md)
 - [Caddy LXC out of disk space](incidents/caddy-disk-full.md)
 - [DNS outage when the first node went down](incidents/dns-outage-when-the-first-node-went-down.md)
+- [NetworkManager silently took back DNS from Tailscale on the workstation](incidents/networkmanager-reclaimed-resolv-conf.md)
 - [Kali Purple VM exposed to the LAN and tailnet](incidents/kali-purple-vm-lan-tailnet-exposure.md)
 - [Prometheus tailscale join, TUN device and lxc.conf snapshot bug](incidents/prometheus-tailscale-join.md)
 - [Proxmox host DNS root cause (tailscale accept-dns)](incidents/proxmox-dns-root-cause.md)
 - [Wazuh alert review: a local model flagged four alert groups](incidents/wazuh-alert-review.md)
+- [Rootcheck hidden-process alert during a clock change](incidents/rootcheck-hidden-process-during-a-clock-change.md)
 - [Wazuh dashboard error, disk full, vulnerability detector bloat](incidents/wazuh-disk-full.md)
 - [Wazuh vulnerability audit after the 4.14.9 upgrade](incidents/wazuh-vulnerability-audit.md)
+- [A database was listening on the whole LAN despite its config saying otherwise](incidents/mariadb-listening-on-the-whole-lan.md)
 - [A DNS record pointed a public name at the wrong backend](incidents/gitea-unreachable-from-the-lan.md)
+- [USB enclosure dropped under UAS during a reboot test](incidents/usb-enclosure-dropped-under-uas.md)
 
 ## Runbooks
 
@@ -72,6 +79,7 @@ Start with [Infrastructure](infrastructure.md) for what is running and on what.
 - [Set up DNS fail-safes on a Proxmox node](runbooks/set-up-dns-fail-safes-on-a-proxmox-node.md)
 - [Deploy a Gitea Actions runner in a Debian LXC](runbooks/deploy-a-gitea-actions-runner.md)
 - [Set up spyderbox (a remote IDE desktop in an LXC)](runbooks/set-up-spyderbox.md)
+- [Deploy a fenced Valheim server](runbooks/deploy-a-fenced-valheim-server.md)
 
 ### Network and access
 
@@ -98,11 +106,12 @@ Start with [Infrastructure](infrastructure.md) for what is running and on what.
 
 ### Update, back up and repair
 
-- [Update Nextcloud from the command line](runbooks/update-nextcloud-from-the-cli.md)
 - [Update Vaultwarden built from source](runbooks/update-vaultwarden-from-source.md)
 - [Vaultwarden backup restore procedure](runbooks/vaultwarden-backup-restore.md)
 - [Fix an apt repo failing on a SHA1 key signature](runbooks/fix-apt-repo-sha1-key-error.md)
 - [Decommission an LXC](runbooks/decommission-an-lxc.md)
+- [Rotate SSH keys](runbooks/rotate-ssh-keys.md)
+- [Back up and restore the workstation home directory with restic](runbooks/back-up-workstation-home-with-restic.md)
 
 ## Concepts
 
@@ -122,3 +131,4 @@ Start with [Infrastructure](infrastructure.md) for what is running and on what.
 - [The textfile collector pattern](concepts/textfile-collector.md)
 - [Unprivileged LXC confinement (cgroups vs AppArmor)](concepts/unprivileged-lxc-confinement.md)
 - [WAL mode in SQLite (and why backups use `.backup`)](concepts/wal-mode-sqlite.md)
+- [SSH key layout](concepts/ssh-key-layout.md)

@@ -20,7 +20,7 @@ Custom build rather than stock Caddy, to bundle a DNS-01 plugin for the domain r
 | Subdomain | TLS method |
 |---|---|
 | `vaultwarden.baphim.xyz` | Real cert, Let's Encrypt via DNS-01. Tailnet only since October 2026. |
-| `nextcloud.baphim.xyz` | Real cert, Let's Encrypt via DNS-01. Tailnet only since October 2026. |
+| `immich.baphim.xyz` | Real cert, Let's Encrypt via DNS-01. Tailnet only. |
 | `grafana.baphim.xyz` | Self-signed internal CA, intentionally LAN/tailnet-only |
 | `git.baphim.xyz` | Real cert, Let's Encrypt via DNS-01. Intentionally public, hosts a coursework repo shared with a professor. |
 
@@ -34,7 +34,7 @@ The package is held with `apt-mark hold caddy`, because an `apt upgrade` replace
 ## Dependencies
 - Depends on the registrar's API being reachable for certificate issuance and renewal.
 - Depends on the custom binary staying in place. A stock binary cannot parse the Caddyfile.
-- Is the front door for [Vaultwarden](vaultwarden.md), [Nextcloud](nextcloud.md), Grafana, and Gitea.
+- Is the front door for [Vaultwarden](vaultwarden.md), [Immich](immich.md), Grafana, and Gitea.
 
 ## Known Issues
 - Not every self-hosted service goes through Caddy, some are reached directly by LAN IP instead, and one dashboard resolves via a local DNS record rather than a Caddyfile entry. An intentional mix, not every internal tool needs a public-style proxy entry.
@@ -46,7 +46,7 @@ The package is held with `apt-mark hold caddy`, because an `apt upgrade` replace
 ## Related Notes
 - [Infrastructure](../infrastructure.md)
 - [Vaultwarden](vaultwarden.md)
-- [Nextcloud](nextcloud.md)
+- [Immich](immich.md)
 - [Caddy apt upgrade removed the DNS provider module](../incidents/caddy-apt-upgrade-removed-dns-module.md)
 - [Caddy LXC out of disk space](../incidents/caddy-disk-full.md)
 - [Convert a Proxmox LXC from DHCP to static IP](../runbooks/dhcp-to-static-ip.md)

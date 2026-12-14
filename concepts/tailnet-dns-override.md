@@ -7,6 +7,7 @@ When a device has Tailscale's DNS setting on (`accept-dns`), Tailscale takes ove
 - With `accept-dns` on, Tailscale rewrites `/etc/resolv.conf` (the file says not to edit it by hand) and sends lookups to its own resolver, which forwards them to the tailnet's configured nameservers. MagicDNS names resolve this way too.
 - If the admin console has one nameserver and it goes down, the device has nowhere else to ask. Nothing falls back to the router.
 - Turning it off on a device (`--accept-dns=false`, or `tailscale set --accept-dns=false`) puts that device back on normal DHCP or static DNS.
+- Tailscale applying its DNS settings depends on the OS having a working resolver-management layer for it to hook into. If that layer isn't actually running, or something else (like NetworkManager) keeps overwriting the resolver file directly, Tailscale's own status can report DNS as handled correctly while the system is still using whatever the DHCP lease handed it. See [the incident](../incidents/networkmanager-reclaimed-resolv-conf.md).
 - Proxmox LXCs take their default DNS from the host at creation, so a host with `accept-dns` on can pass the wrong resolver to every new container. That was the earlier problem in [the Proxmox DNS root cause](../incidents/proxmox-dns-root-cause.md).
 - A nameserver in the tailnet list has to be a tailnet address, not a LAN one. A LAN address only works for devices on the LAN, and I have no subnet router, so my phone away from home could not reach it.
 

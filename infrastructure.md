@@ -11,7 +11,6 @@ Everything in the homelab runs on a two-node Proxmox cluster, hypervisor on bare
 | caddy | LXC | Ubuntu 22.04 | Reverse proxy, TLS termination |
 | vaultwarden | LXC | Ubuntu 22.04 | Password manager |
 | gitea | LXC | Debian 12 | Git hosting |
-| nextcloud | LXC | Debian 12 | File storage |
 | prometheus | LXC | Debian 13 | Metrics collection |
 | grafana | LXC | Debian 13 | Dashboards |
 | vikunja | LXC | Debian 12 | [Vikunja](services/vikunja.md), task manager, tailnet access only |
@@ -20,6 +19,8 @@ Everything in the homelab runs on a two-node Proxmox cluster, hypervisor on bare
 | gitea-runner | LXC | Debian 13 | [Gitea Actions runner](services/gitea-actions-runner.md), CI for one of my own projects |
 | spyderbox | LXC | Debian 13 | [spyderbox](services/spyderbox.md), remote Spyder desktop for coursework, tailnet access only |
 | wazuh-server | VM | Amazon Linux 2023 | SIEM / security monitoring |
+| immich | VM | Debian 13 | [Immich](services/immich.md), photo and video library |
+| valheim | VM | Debian 13 | [Valheim](services/valheim.md), a fenced-off public game server for friends and family |
 | VPS | Cloud VPS | Debian 12 | Public edge: a Caddy that forwards the one public route to the internal Caddy over the tailnet. Also the [QDevice](services/qdevice.md), the cluster's third vote. |
 | kali | VM | Kali Linux | Pentesting, on-demand |
 | metasploitable | VM | Metasploitable | Deliberately vulnerable pentest target, isolated segment |
@@ -27,6 +28,8 @@ Everything in the homelab runs on a two-node Proxmox cluster, hypervisor on bare
 Kali and Metasploitable sit on a separate virtual bridge from everything else, routed so Metasploitable is reachable only from Kali, never from the rest of the LAN.
 
 The two nodes form one cluster with a third vote from a QDevice on the VPS, so either node can be down without freezing the other. See [Quorum](concepts/quorum.md). Guests do not move between the nodes by themselves, since there is no shared storage.
+
+A [backup drive](services/backup-drive.md) is plugged into Proxmox node 1: an encrypted 4TB drive holding restic backups of the workstation and of Immich's photo library, plus the nightly Proxmox backup archives for both nodes.
 
 Most services are reachable only over a Tailscale tailnet. The two Proxmox nodes are on it too, but only to reach the QDevice. They are tagged, shielded, and allowed to reach that one port on the VPS and nothing else, see [Tailscale tags and grants](concepts/tailscale-tags-and-grants.md). They come off the tailnet again when a Raspberry Pi takes over as the QDevice.
 
@@ -44,3 +47,6 @@ A second Kali, separate from the one on Proxmox. The Proxmox Kali already covers
 
 ### Local models
 The workstation also runs [Ollama](services/ollama.md) on an RTX 3060 with 12 GB of VRAM, bound to localhost. It is used to explain [Wazuh](services/wazuh.md) alerts without sending logs off the machine. See [Local models](services/local-models.md) for what fits and how each model performed, and [Run Wazuh alert triage with a local model](runbooks/run-wazuh-alert-triage.md).
+
+### drift-agent
+Also on the workstation: [drift-agent](services/drift-agent.md), a weekly network scan compared against an approved baseline, using the same local model to triage findings.

@@ -12,7 +12,7 @@ tags:
 ## What Happened
 I ran `apt upgrade` on the Caddy LXC. Caddy did not come back up, and I could no longer edit Vaultwarden entries from the Bitwarden Android app, which reported a failed connection to port 443 on the Caddy container's tailnet address. Everything proxied through Caddy was unreachable while it was down.
 
-A second problem showed up while I was troubleshooting. The DNS provider's API key and secret printed in plain text in the `systemctl status caddy` output, and I pasted that output into an AI chat session. I rotated the keys before fixing Caddy.
+A second problem showed up while I was troubleshooting. The DNS provider's API key and secret printed in plain text in the `systemctl status caddy` output, and I pasted that output into a conversation with an AI coding assistant. I rotated the keys before fixing Caddy.
 
 ## Investigation
 1. The app error showed the name resolving to a tailnet address. So DNS and the tailnet were working, and the failure was the connection to port 443 on the Caddy side. That pointed at Caddy not listening, not at the phone.
@@ -43,7 +43,7 @@ The key exposure had a separate cause. The keys were stored as `Environment=` li
 
 ## Fix
 ### 1. Rotate the keys
-The old pair was exposed in terminal output and in a chat, and a DNS API key can modify DNS, so I replaced it first.
+The old pair was exposed in terminal output and in that conversation, and a DNS API key can modify DNS, so I replaced it first.
 
 1. In the provider's dashboard I created a new pair and deleted the old one. I also confirmed API access was enabled on the domain, since this provider requires that per domain no matter which key is used.
 2. I prompted for the new keys silently, so they stay out of shell history and off the screen:
